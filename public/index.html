@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skara Bar Мерси</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Home">
+        Skara Bar <span data-i18n="brand_accent">Мерси</span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#menu" data-i18n="nav_menu">Меню</a>
+        <a href="#delivery" data-i18n="nav_delivery">Доставка</a>
+        <a href="#reserve" data-i18n="nav_reserve">Бронь</a>
+        <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang" role="group" aria-label="Language switcher">
+          <button class="lang__btn is-active" type="button" data-lang="ru">RU</button>
+          <button class="lang__btn" type="button" data-lang="en">EN</button>
+          <button class="lang__btn" type="button" data-lang="bg">BG</button>
+        </div>
+<button id="cartBtn" class="cart-btn" type="button">
+  <span data-i18n="cart_btn">Корзина</span>
+  <span id="cartCount" class="cart-badge">0</span>
+</button>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div class="mobile" aria-hidden="true">
+      <div class="container mobile__inner">
+        <a href="#menu" data-i18n="nav_menu">Меню</a>
+        <a href="#delivery" data-i18n="nav_delivery">Доставка</a>
+        <a href="#reserve" data-i18n="nav_reserve">Бронь</a>
+        <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="badge reveal" data-delay="1" data-i18n="hero_badge">Солнечный берег, Болгария</p>
+
+          <h1 class="reveal" data-delay="2" data-i18n="hero_title">Скара Бар Мерси</h1>
+
+          <p class="lead reveal" data-delay="3" data-i18n="hero_subtitle">
+            Шашлык на углях, вкус которого запоминается навсегда.
+          </p>
+
+          <div class="cta reveal" data-delay="4">
+            <a class="btn btn--primary" href="#reserve" data-i18n="hero_cta_reserve">Забронировать стол</a>
+            <a class="btn btn--ghost" href="#menu" data-i18n="hero_cta_order">
+  Заказать доставку
+</a>
+          </div>
+
+          <ul class="meta reveal" data-delay="5">
+            <li><strong data-i18n="hero_hours_label">Часы:</strong> <span data-i18n="hero_hours_value">12:00–21:00</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__media reveal" data-delay="3" aria-label="Фото заведения">
+          <div class="media-card hero-photo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="reveal" data-delay="1" data-i18n="features_title">Почему выбирают нас</h2>
+          <p class="muted reveal" data-delay="2" data-i18n="features_subtitle">Вкус, атмосфера и бар — в одном месте.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal" data-delay="1">
+            <h3 data-i18n="f1_title">🔥 Шашлык на углях</h3>
+            <p class="muted" data-i18n="f1_text">Сочное мясо, ароматный гриль и подача по-домашнему.</p>
+            <div class="card__media">
+              <img src="assets/img/grill.jpg" alt="Шашлык на углях">
+            </div>
+          </article>
+
+          <article class="card reveal" data-delay="2">
+            <h3 data-i18n="f2_title">🥣 Настоящий борщ</h3>
+            <p class="muted" data-i18n="f2_text">Тот самый вкус — насыщенный, тёплый, знакомый с детства.</p>
+            <div class="card__media">
+              <img src="assets/img/borscht.jpg" alt="Борщ">
+            </div>
+          </article>
+
+          <article class="card reveal" data-delay="3">
+            <h3 data-i18n="f3_title">🍸 Коктейли и шоты</h3>
+            <p class="muted" data-i18n="f3_text">Классика и авторские миксы, крепкий алкоголь и разливное пиво.</p>
+            <div class="card__media">
+              <img src="assets/img/bar.jpg" alt="Коктейли">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- MENU DELIVERY -->
+<section id="menu" class="section">
+  <div class="container">
+    <div class="section__head">
+    <h2 class="reveal" data-i18n="menu_title">Меню</h2>
+<p class="muted" data-i18n="menu_subtitle">
+  Выберите блюда и добавьте в корзину.
+</p> 
+    </div>
+
+    <!-- category chips -->
+    <div id="menuTabs" class="menu-tabs"></div>
+
+    <!-- items grid -->
+    <div id="menuGrid" class="menu-items"></div>
+  </div>
+</section>
+
+<!-- CART (drawer) -->
+<div id="cartBackdrop" class="cart-backdrop" hidden></div>
+
+<aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+  <div class="cart-head">
+    <div class="cart-title"><span data-i18n="cart_title">Корзина</span></div>
+    <button id="cartClose" class="cart-close" type="button" aria-label="Close">✕</button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span data-i18n="cart_total">Итого</span>:
+      <strong id="cartTotal">0.00 €</strong>
+    </div>
+
+    <label class="cart-field">
+      <span>📞 <span data-i18n="form_phone">Телефон</span></span>
+      <input id="phone" type="tel" placeholder="+359..." />
+    </label>
+
+    <label class="cart-field">
+      <span>📍 <span data-i18n="form_address">Адрес</span></span>
+      <input id="address" type="text" placeholder="Sunny Beach" />
+    </label>
+
+    <label class="cart-field">
+      <span>💬 <span data-i18n="form_comment">Комментарий</span></span>
+      <textarea id="comment" rows="3" placeholder="Без лука..."></textarea>
+    </label>
+<!-- Fulfillment -->
+<div class="cart-choice">
+  <div class="cart-choice__label" data-i18n="fulfillment_title">Способ получения</div>
+  <div class="segmented" role="group" aria-label="Fulfillment">
+    <label class="segmented__item">
+      <input type="radio" name="fulfillment" value="delivery" checked />
+      <span data-i18n="fulfillment_delivery">Доставка</span>
+    </label>
+    <label class="segmented__item">
+      <input type="radio" name="fulfillment" value="pickup" />
+      <span data-i18n="fulfillment_pickup">Самовывоз</span>
+    </label>
+  </div>
+</div>
+<!-- Payment -->
+<div class="cart-choice">
+  <div class="cart-choice__label" data-i18n="payment_title">Оплата</div>
+  <div class="segmented" role="group" aria-label="Payment">
+    <label class="segmented__item">
+      <input type="radio" name="payment" value="cash" checked />
+      <span data-i18n="payment_cash">Наличные</span>
+    </label>
+    <label class="segmented__item">
+      <input type="radio" name="payment" value="card" />
+      <span data-i18n="payment_card">Картой (терминал)</span>
+    </label>
+  </div>
+</div>
+    <button id="orderBtn" class="btn btn--primary cart-order" type="button">
+      ✅ <span data-i18n="btn_checkout">Оформить заказ</span>
+    </button>
+
+    <div id="cartHint" class="muted small" style="margin-top:10px" hidden></div>
+  </div>
+</aside>
+
+
+
+
+    <!-- RESERVE -->
+    <section id="reserve" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="reveal" data-delay="1" data-i18n="reserve_title">Бронирование</h2>
+          <p class="muted reveal" data-delay="2" data-i18n="reserve_subtitle">Бронируйте как удобно: Instagram, телефон или Telegram.</p>
+        </div>
+
+        <div class="reserve-grid">
+          <a class="contact-card reveal" data-delay="1" href="https://instagram.com/skarabarmerci" target="_blank" rel="noreferrer">
+            <div class="contact-card__title">Instagram</div>
+            <div class="muted">@skarabarmerci</div>
+          </a>
+
+          <a class="contact-card reveal" data-delay="2" href="tel:+359893695575">
+  <div class="contact-card__title" data-i18n="phone_title">Телефон</div>
+  <div class="muted">+359 893 695 575</div>
+</a>
+
+          <a class="contact-card reveal" data-delay="3" href="https://t.me/skarabarmerci" target="_blank" rel="noreferrer">
+            <div class="contact-card__title">Telegram</div>
+            <div class="muted" data-i18n="tg_text">Написать в Telegram</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="reveal" data-delay="1" data-i18n="contacts_title">Контакты</h2>
+          <p class="muted reveal" data-delay="2" data-i18n="contacts_subtitle">Мы рядом — заходите на шашлык и коктейли.</p>
+        </div>
+
+        <div class="cards">
+          <a class="card reveal" data-delay="1" href="https://maps.app.goo.gl/7TFqGY7NHFWafbAB6" target="_blank" rel="noopener noreferrer" aria-label="Open location in maps">
+            <h3 data-i18n="addr_title">📍 Адрес</h3>
+            <p class="muted" data-i18n="addr_text">Солнечный берег, Болгария</p>
+          </a>
+
+          <article class="card reveal" data-delay="2">
+            <h3 data-i18n="hours_title">⏰ Часы</h3>
+            <p class="muted" data-i18n="hours_text">Ежедневно 12:00–21:00</p>
+          </article>
+
+          <article class="card reveal" data-delay="3">
+            <h3 data-i18n="note_title">✨ Совет</h3>
+            <p class="muted" data-i18n="note_text">Вечером лучше бронировать заранее.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="muted">© <span id="year"></span> Skara Bar Merci</div>
+      </div>
+    </footer>
+  </main>
+
+<div id="thanksBackdrop" class="modal-backdrop" hidden></div>
+<div id="thanksModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+  <div class="modal__card">
+    <div class="modal__icon">✅</div>
+    <h3 class="modal__title" data-i18n="thanks_title">Спасибо!</h3>
+    <p class="modal__text" data-i18n="thanks_text">Ваш заказ оформлен. Мы скоро свяжемся с вами.</p>
+    <button id="thanksClose" class="btn btn--primary" type="button" data-i18n="thanks_close">Ок</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
